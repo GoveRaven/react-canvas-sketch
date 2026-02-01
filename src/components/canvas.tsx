@@ -20,6 +20,7 @@ export function Canvas({ tool }: ICanvas) {
     canvas.height = window.innerHeight * 0.75;
 
     ctx.fillStyle = 'white';
+    ctx.strokeStyle = '#000';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }, []);
 
@@ -53,7 +54,6 @@ export function Canvas({ tool }: ICanvas) {
         ctx.lineWidth = 20;
       } else {
         ctx.globalCompositeOperation = 'source-over';
-        ctx.strokeStyle = '#000';
         ctx.lineWidth = 5;
       }
 
