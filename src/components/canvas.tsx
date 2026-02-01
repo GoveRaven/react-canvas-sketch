@@ -39,8 +39,10 @@ export function Canvas({ tool }: ICanvas) {
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      const canvas = canvasRef.current!;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
       const ctx = canvas.getContext('2d')!;
+      if (!ctx) return
 
       const coords = getCoordinates(e);
 
@@ -68,8 +70,11 @@ export function Canvas({ tool }: ICanvas) {
     (e: React.MouseEvent<HTMLCanvasElement>) => {
       if (!isDrawing) return;
 
-      const canvas = canvasRef.current!;
-      const ctx = canvas.getContext('2d')!;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
       const coords = getCoordinates(e);
 
