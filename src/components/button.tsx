@@ -6,13 +6,13 @@ interface IButton {
   isactive?: boolean;
 }
 
-export function Button({ tool, onToolChange, isactive }: IButton) {
+export function Button({ tool, onToolChange, isactive: isActive }: IButton) {
   const handleClick = () => onToolChange(tool);
 
   return (
     <>
       <button
-        className={`paint-btn ${isactive ? 'active-btn' : ''}`}
+        className={`paint-btn ${isActive ? 'active-btn' : ''}`}
         onClick={handleClick}
       >
         {tool === 'brush' ? 'Кисть' : 'Ластик'}
