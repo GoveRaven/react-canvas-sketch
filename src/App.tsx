@@ -14,7 +14,7 @@ function App() {
   return (
     <>
       <Canvas tool={activeTool} />
-      <Toolbar currentTool={activeTool} onToolChange={handleToolChange} />
+      <Toolbar activeTool={activeTool} onToolChange={handleToolChange} />
     </>
   );
 }

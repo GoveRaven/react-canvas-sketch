@@ -2,22 +2,22 @@ import type { TTools } from '../types';
 import { Button } from './button';
 
 interface IToolbar {
-  currentTool: TTools;
+  activeTool: TTools;
   onToolChange: (tool: TTools) => void;
 }
 
-export function Toolbar({ currentTool, onToolChange }: IToolbar) {
+export function Toolbar({ activeTool, onToolChange }: IToolbar) {
   return (
     <div className='toolbar'>
       <Button
         tool={'brush'}
         onToolChange={onToolChange}
-        isactive={currentTool === 'brush'}
+        isactive={activeTool === 'brush'}
       />
       <Button
         tool={'eraser'}
         onToolChange={onToolChange}
-        isactive={currentTool === 'eraser'}
+        isactive={activeTool === 'eraser'}
       />
     </div>
   );
