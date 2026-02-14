@@ -1,1 +1,1 @@
-export type TTools = 'brush' | 'eraser';
+export type TTools = 'brush' | 'eraser' | 'clean';

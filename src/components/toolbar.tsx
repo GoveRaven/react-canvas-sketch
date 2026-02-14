@@ -19,6 +19,10 @@ export function Toolbar({ activeTool, onToolChange }: IToolbar) {
         onToolChange={onToolChange}
         isactive={activeTool === 'eraser'}
       />
+      <Button
+        tool={'clean'}
+        onToolChange={onToolChange}
+      />
     </div>
   );
 }

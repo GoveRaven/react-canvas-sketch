@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState, type RefObject } from 'react';
 import type { TTools } from '../types';
 
 interface ICanvas {
   tool: TTools;
+  ref: RefObject<HTMLCanvasElement | null>;
 }
 
-export function Canvas({ tool }: ICanvas) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+export function Canvas({ tool, ref }: ICanvas) {
   const [isDrawing, setIsDrawing] = useState(false);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
+    const canvas = ref.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
@@ -26,7 +26,7 @@ export function Canvas({ tool }: ICanvas) {
 
   const getCoordinates = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      const canvas = canvasRef.current;
+      const canvas = ref.current;
       if (!canvas) return { x: 0, y: 0 };
 
       const rect = canvas.getBoundingClientRect();
@@ -35,15 +35,15 @@ export function Canvas({ tool }: ICanvas) {
         y: e.clientY - rect.top,
       };
     },
-    []
+    [ref]
   );
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      const canvas = canvasRef.current;
+      const canvas = ref.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d')!;
-      if (!ctx) return
+      if (!ctx) return;
 
       const coords = getCoordinates(e);
 
@@ -63,14 +63,14 @@ export function Canvas({ tool }: ICanvas) {
       ctx.beginPath();
       ctx.moveTo(coords.x, coords.y);
     },
-    [getCoordinates, tool]
+    [getCoordinates, tool, ref]
   );
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
       if (!isDrawing) return;
 
-      const canvas = canvasRef.current;
+      const canvas = ref.current;
       if (!canvas) return;
 
       const ctx = canvas.getContext('2d');
@@ -81,7 +81,7 @@ export function Canvas({ tool }: ICanvas) {
       ctx.lineTo(coords.x, coords.y);
       ctx.stroke();
     },
-    [getCoordinates, isDrawing]
+    [getCoordinates, isDrawing, ref]
   );
 
   const handleMouseUp = useCallback(() => {
@@ -94,7 +94,7 @@ export function Canvas({ tool }: ICanvas) {
 
   return (
     <canvas
-      ref={canvasRef}
+      ref={ref}
       className='canvas'
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}

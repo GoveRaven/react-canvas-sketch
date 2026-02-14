@@ -8,6 +8,15 @@ interface IButton {
 
 export function Button({ tool, onToolChange, isactive: isActive }: IButton) {
   const handleClick = () => onToolChange(tool);
+  let buttonName = '';
+
+  if (tool === 'brush') {
+    buttonName = 'Кисть';
+  } else if (tool === 'eraser') {
+    buttonName = 'Ластик';
+  } else {
+    buttonName = 'Стереть';
+  }
 
   return (
     <>
@@ -15,7 +24,7 @@ export function Button({ tool, onToolChange, isactive: isActive }: IButton) {
         className={`paint-btn ${isActive ? 'active-btn' : ''}`}
         onClick={handleClick}
       >
-        {tool === 'brush' ? 'Кисть' : 'Ластик'}
+        {buttonName}
       </button>
     </>
   );
